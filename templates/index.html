@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Creative Generator - Award-Winning Ads Pipeline</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Ad Creative Generator</h1>
+            <p class="subtitle">Transform brand websites into award-winning advertising creatives</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <h2>Enter Brand Website</h2>
+                <form id="processForm">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="websiteUrl" 
+                            placeholder="https://example.com" 
+                            required
+                        >
+                        <button type="submit" id="submitBtn">
+                            <span class="btn-text">Generate Ad Creatives</span>
+                            <span class="btn-loader" style="display: none;">⏳ Processing...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="loadingSection" class="loading-section" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing your request...</p>
+                <div class="progress-steps">
+                    <div class="step" id="step1">
+                        <span class="step-number">1</span>
+                        <span class="step-text">Scraping website...</span>
+                    </div>
+                    <div class="step" id="step2">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Finding award-winning references...</span>
+                    </div>
+                    <div class="step" id="step3">
+                        <span class="step-number">3</span>
+                        <span class="step-text">Generating ad creatives with Gemini...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <h2>Generated Ad Creatives</h2>
+                <div class="brand-info">
+                    <h3 id="brandName"></h3>
+                    <p id="brandCategory"></p>
+                </div>
+                <div id="creativesContainer" class="creatives-container"></div>
+            </div>
+
+            <div id="errorSection" class="error-section" style="display: none;">
+                <h3>❌ Error</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Kimi 2 API & Google Gemini</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
